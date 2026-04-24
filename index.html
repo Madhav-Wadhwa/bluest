@@ -1,25 +1,122 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Financial Advisor</title>
+<title>AI Financial Advisor - Your Smart Money Partner</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="card">
-<h2>AI Financial Advisor</h2>
-<input id="income" placeholder="Monthly Income">
-<input id="expense" placeholder="Monthly Expense">
-<select id="risk">
-<option value="low">Low Risk</option>
-<option value="medium">Medium Risk</option>
-<option value="high">High Risk</option>
-</select>
-<button onclick="getAdvice()">Get Advice</button>
-<div id="result"></div>
+<!-- Header Section -->
+<header class="header">
+<div class="header-content">
+<h1><i class="fas fa-chart-pie"></i> AI Financial Advisor</h1>
+<p>Smart Financial Planning for Your Future</p>
 </div>
+</header>
+
+<!-- Main Container -->
+<main class="container">
+<!-- Input Card Section -->
+<div class="card input-card">
+<h2>📊 Financial Profile</h2>
+<p class="subtitle">Share your financial details for personalized advice</p>
+
+<form id="advisorForm" onsubmit="event.preventDefault(); getAdvice();">
+<div class="form-group">
+<label for="income"><i class="fas fa-money-bill-wave"></i> Monthly Income</label>
+<input 
+type="number" 
+id="income" 
+placeholder="Enter your monthly income" 
+min="0"
+step="100"
+required>
+<span class="input-hint">Your total monthly earnings</span>
+</div>
+
+<div class="form-group">
+<label for="expense"><i class="fas fa-credit-card"></i> Monthly Expenses</label>
+<input 
+type="number" 
+id="expense" 
+placeholder="Enter your monthly expenses" 
+min="0"
+step="100"
+required>
+<span class="input-hint">Your total monthly spending</span>
+</div>
+
+<div class="form-group">
+<label for="risk"><i class="fas fa-balance-scale"></i> Risk Profile</label>
+<select id="risk" required>
+<option value="">Select your risk preference...</option>
+<option value="low">🛡️ Low Risk - Conservative & Safe</option>
+<option value="medium">⚖️ Medium Risk - Balanced Growth</option>
+<option value="high">🚀 High Risk - Aggressive Growth</option>
+</select>
+</div>
+
+<div class="button-group">
+<button type="submit" class="btn btn-primary">
+<i class="fas fa-lightbulb"></i> Get AI Advice
+</button>
+<button type="reset" class="btn btn-secondary">
+<i class="fas fa-redo"></i> Clear
+</button>
+</div>
+</form>
+
+<div id="error" class="error-message"></div>
+</div>
+
+<!-- Result Card Section -->
+<div id="result" class="card result-card hidden">
+<div class="result-header">
+<h2><i class="fas fa-star"></i> Your Personalized Plan</h2>
+<button class="close-btn" onclick="closeResult()">&times;</button>
+</div>
+<div id="resultContent" class="result-content"></div>
+</div>
+
+<!-- Loading Spinner -->
+<div id="loader" class="loader hidden"></div>
+</main>
+
+<!-- Features Section -->
+<section class="features">
+<h2>Why Choose AI Financial Advisor?</h2>
+<div class="features-grid">
+<div class="feature-item">
+<i class="fas fa-brain"></i>
+<h3>AI Powered</h3>
+<p>Smart algorithms analyze your finances</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-shield-alt"></i>
+<h3>Secure</h3>
+<p>Your data stays private and protected</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-rocket"></i>
+<h3>Fast</h3>
+<p>Get advice instantly</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-chart-line"></i>
+<h3>Accurate</h3>
+<p>Data-driven recommendations</p>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+<p>&copy; 2026 AI Financial Advisor. All rights reserved. | Your financial wellness journey starts here.</p>
+</footer>
+
 <script src="script.js"></script>
 </body>
 </html>
